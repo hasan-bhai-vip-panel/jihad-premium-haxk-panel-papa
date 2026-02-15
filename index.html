@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>JIHAD MODS VIP 2.0</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { -webkit-tap-highlight-color: transparent; user-select: none; box-sizing: border-box; }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: 'Orbitron', sans-serif; }
+        iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; z-index: 1; }
+        
+        /* Login UI */
+        #gate { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #05050a; z-index: 20000; display: flex; align-items: center; justify-content: center; }
+        .card { background: rgba(20, 20, 30, 0.95); padding: 30px; border-radius: 20px; border: 2px solid #00ff00; text-align: center; box-shadow: 0 0 25px #00ff00; }
+        input { background: #000; border: 1px solid #00e5ff; color: #fff; padding: 12px; border-radius: 8px; width: 220px; margin-bottom: 15px; text-align: center; outline: none; font-family: 'Orbitron'; }
+        button { background: linear-gradient(45deg, #00ff00, #0088cc); border: none; color: #fff; padding: 12px; border-radius: 8px; width: 100%; font-weight: 900; cursor: pointer; }
+
+        /* Floating Box with Neon Border */
+        #mod-box { position: fixed; top: 50px; left: 20px; width: 250px; z-index: 10000; display: none; padding: 4px; border-radius: 22px; background: linear-gradient(var(--a), #00ff00, #e040fb, #00e5ff, #00ff00); --a: 0deg; animation: rot 4s linear infinite; box-shadow: 0 0 20px rgba(0,255,0,0.4); touch-action: none; }
+        @property --a { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+        @keyframes rot { to { --a: 360deg; } }
+        
+        .content { background: rgba(10, 5, 25, 0.98); backdrop-filter: blur(10px); border-radius: 20px; padding: 18px; text-align: center; color: #fff; }
+        .pfp { width: 85px; height: 85px; border-radius: 50%; border: 3px solid #00ff00; margin: 0 auto 10px; background: url('https://i.supaimg.com/f8a648c3-1a01-4feb-a3b8-0e9f6b6777d3.jpg') center/cover; box-shadow: 0 0 15px #00ff00; }
+        .name { color: #00e5ff; font-weight: 900; font-size: 16px; margin-bottom: 12px; text-shadow: 0 0 5px #00e5ff; }
+        
+        .row { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(0, 255, 0, 0.25); padding: 10px; margin: 6px 0; border-radius: 12px; }
+        .row small { font-size: 9px; color: #aaa; display: block; }
+        .row b { font-size: 15px; }
+        #sig { color: #00ff00; text-shadow: 0 0 10px #00ff00; font-size: 22px; }
+
+        .num-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 15px; }
+        .dot { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #e040fb; display: flex; align-items: center; justify-content: center; font-size: 14px; background: rgba(0,0,0,0.7); color: #fff; transition: 0.5s; }
+        
+        /* ২টা নাম্বারের জন্য সবুজ গ্লো */
+        .active-green { background: #00ff00 !important; color: #000 !important; border: 2px solid #fff !important; box-shadow: 0 0 20px #00ff00; transform: scale(1.15); font-weight: 900; }
+
+        .tg { display: block; background: #0088cc; color: #fff; text-decoration: none; padding: 10px; border-radius: 10px; font-size: 11px; margin: 12px 0; font-weight: bold; }
+        #timer { font-size: 14px; color: #00e5ff; font-weight: 900; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+    <iframe src="https://dkwin15.com"></iframe>
+
+    <div id="gate">
+        <div class="card">
+            <h1 style="color:#00ff00; margin-top:0;">JIHAD VIP</h1>
+            <input type="password" id="ps" placeholder="PASSWORD">
+            <button onclick="auth()">ACCESS MOD</button>
+        </div>
+    </div>
+
+    <div id="mod-box">
+        <div class="content" id="drag-handle">
+            <div class="pfp"></div>
+            <div class="name">JIHAD HASAN</div>
+            <div class="row"><small>PERIOD NUMBER</small><b id="period-text">---</b></div>
+            <div class="row"><small>PREDICTION</small><b id="sig">WAITING</b></div>
+            <a href="https://t.me/YOUR_LINK" class="tg">JOIN TELEGRAM</a>
+            <div id="timer">00:30</div>
+            <div class="num-grid" id="grid"></div>
+        </div>
+    </div>
+
+<script>
+    function auth() {
+        if(document.getElementById('ps').value === "JIHAD61") {
+            document.getElementById('gate').style.display = 'none';
+            document.getElementById('mod-box').style.display = 'block';
+            initEngine();
+        } else { alert("WRONG PASSWORD!"); }
+    }
+
+    /* Draggable logic */
+    const box = document.getElementById("mod-box");
+    let isMoving = false, curX = 0, curY = 0, startX = 0, startY = 0;
+    box.addEventListener('touchstart', (e) => {
+        isMoving = true;
+        startX = e.touches[0].clientX - curX;
+        startY = e.touches[0].clientY - curY;
+    });
+    document.addEventListener('touchmove', (e) => {
+        if (isMoving) {
+            curX = e.touches[0].clientX - startX;
+            curY = e.touches[0].clientY - startY;
+            box.style.transform = `translate(${curX}px, ${curY}px)`;
+        }
+    });
+    document.addEventListener('touchend', () => { isMoving = false; });
+
+    /* Period Calculation */
+    function generatePeriod() {
+        const now = new Date();
+        const istOffset = 5.5 * 60; 
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        const istTime = new Date(utc + (istOffset * 60000));
+        
+        const hours = istTime.getHours();
+        const minutes = istTime.getMinutes();
+        const seconds = istTime.getSeconds();
+        const startHour = 5;
+        const startMinute = 30;
+
+        let elapsedSeconds = (hours * 3600 + minutes * 60 + seconds) - (startHour * 3600 + startMinute * 60);
+        if (elapsedSeconds < 0) elapsedSeconds = 0;
+
+        const totalPeriods = Math.floor(elapsedSeconds / 30);
+        const upcomingPeriod = totalPeriods + 1;
+
+        const yyyy = istTime.getFullYear();
+        const mm = String(istTime.getMonth() + 1).padStart(2, '0');
+        const dd = String(istTime.getDate()).padStart(2, '0');
+        const datePart = `${yyyy}${mm}${dd}`;
+        
+        return datePart + "100005" + String(upcomingPeriod).padStart(4, '0');
+    }
+
+    function updateTimer() {
+        const now = new Date();
+        const istOffset = 5.5 * 60;
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        const istTime = new Date(utc + (istOffset * 60000));
+        const seconds = istTime.getSeconds();
+        const remainingSeconds = 30 - (seconds % 30);
+        document.getElementById("timer").innerText = `00:${String(remainingSeconds).padStart(2, '0')}`;
+        
+        if (remainingSeconds === 30) {
+            updatePredictionAndPeriod();
+        }
+    }
+
+    let currentPeriod = "";
+    function updatePredictionAndPeriod() {
+        const newPeriod = generatePeriod();
+        if (newPeriod !== currentPeriod) {
+            currentPeriod = newPeriod;
+            document.getElementById('period-text').innerText = currentPeriod;
+            
+            const sigs = ["BIG", "SMALL"];
+            const res = sigs[Math.floor(Math.random() * 2)];
+            document.getElementById('sig').innerText = res;
+
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+            let nums = [0,1,2,3,4,5,6,7,8,9].sort(() => Math.random() - 0.5);
+            
+            // ২টা নাম্বার সিলেক্ট করার লজিক
+            let validRange = (res === "BIG") ? [5,6,7,8,9] : [0,1,2,3,4];
+            // সাফল (Shuffle) করে প্রথম ২টা নাম্বার নেওয়া
+            let luckyNums = validRange.sort(() => Math.random() - 0.5).slice(0, 2);
+
+            nums.forEach(n => {
+                const isGreen = luckyNums.includes(n) ? 'active-green' : '';
+                grid.innerHTML += `<div class="dot ${isGreen}">${n}</div>`;
+            });
+        }
+    }
+
+    function initEngine() {
+        setInterval(updateTimer, 1000);
+        updatePredictionAndPeriod();
+    }
+</script>
+</body>
+</html>
